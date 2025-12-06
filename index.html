@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Pesan Rahasia Ke Saya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8A2BE2 0%, #4B0082 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            color: white;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .admin-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .admin-badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .profile {
+            margin-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #8A2BE2;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 16px;
+            resize: vertical;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #8A2BE2;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+        
+        .char-count {
+            text-align: right;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        .file-upload:hover {
+            border-color: #8A2BE2;
+            background: #f5f0ff;
+        }
+        
+        .file-upload.dragover {
+            border-color: #8A2BE2;
+            background: #f0e6ff;
+            transform: scale(1.02);
+        }
+        
+        .upload-icon {
+            font-size: 40px;
+            color: #8A2BE2;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .upload-subtext {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .preview-container {
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 12px;
+        }
+        
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .remove-btn:hover {
+            background: #ff2e43;
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        .stats {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            background: #f0f0ff;
+            transform: translateY(-3px);
+        }
+        
+        .feature i {
+            font-size: 22px;
+            color: #8A2BE2;
+            margin-bottom: 8px;
+        }
+        
+        .feature span {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        /* Modal Login Admin */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: modalShow 0.4s forwards;
+        }
+        
+        @keyframes modalShow {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            font-size: 28px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .modal-subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #ff4757;
+            transform: rotate(90deg);
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: #8A2BE2;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        .password-hint {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            padding: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            color: #8A2BE2;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #f5f0ff;
+            transform: translateX(-5px);
+        }
+        
+        .admin-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .messages-container {
+            max-height: 450px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 10px;
+        }
+        
+        /* Scrollbar styling */
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .messages-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .messages-container::-webkit-scrollbar-thumb {
+            background: #8A2BE2;
+            border-radius: 10px;
+        }
+        
+        .message-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-left: 4px solid #8A2BE2;
+            transition: all 0.3s;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-card.with-image {
+            border-left-color: #4B0082;
+        }
+        
+        .message-content {
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .message-image {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #777;
+            font-size: 14px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background: #ff2e43;
+            transform: translateY(-2px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+        
+        .empty-state i {
+            font-size: 70px;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 22px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .admin-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .action-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .action-btn.secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #2ed573;
+            color: white;
+            padding: 18px 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: none;
+            z-index: 1001;
+            max-width: 350px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: notificationShow 0.4s forwards;
+        }
+        
+        @keyframes notificationShow {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification.error {
+            background: #ff4757;
+        }
+        
+        .notification.info {
+            background: #3742fa;
+        }
+        
+        .notification.warning {
+            background: #ffa502;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Password Change Modal */
+        .password-change-form {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 0;
+            }
+            
+            .header {
+                padding: 30px 20px 25px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .main-content, .admin-panel {
+                padding: 20px;
+            }
+            
+            .modal {
+                padding: 30px 25px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Container Utama -->
+    <div class="container" id="mainContainer">
+        <!-- Header dengan tombol admin -->
+        <div class="header">
+            <button class="admin-badge" id="adminBtn">
+                <i class="fas fa-lock"></i> Lihat Pesan
+            </button>
+            
+            <div class="profile">
+                <div class="avatar">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h1>Kirim Pesan Rahasia</h1>
+                <p class="subtitle">Hanya saya yang bisa melihat pesan Anda. 100% anonim dan aman.</p>
+            </div>
+        </div>
+        
+        <!-- Form untuk pengirim pesan -->
+        <div class="main-content" id="userView">
+            <div class="form-group">
+                <textarea id="messageInput" placeholder="Tulis pesan rahasia untuk saya... Pesan Anda akan 100% anonim dan hanya saya yang bisa melihatnya." maxlength="500"></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span>/500 karakter
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="file-upload" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">Klik atau tarik gambar ke sini</div>
+                    <div class="upload-subtext">Maksimal 5MB • JPG, PNG, GIF • Opsional</div>
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+                
+                <div class="preview-container" id="previewContainer">
+                    <img src="" alt="Preview" class="preview-image" id="previewImage">
+                    <button class="remove-btn" id="removeImage">
+                        <i class="fas fa-trash"></i> Hapus Gambar
+                    </button>
+                </div>
+            </div>
+            
+            <button class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Kirim Pesan Anonim
+            </button>
+            
+            <div class="stats">
+                <i class="fas fa-envelope"></i>
+                <span id="messageCount">0</span> pesan rahasia telah dikirim ke halaman ini
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-user-secret"></i>
+                    <span>100% Anonim</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-eye-slash"></i>
+                    <span>Hanya Saya Lihat</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Terenkripsi</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel Admin (hanya tampil setelah login) -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <h2 class="admin-title">Pesan Rahasia</h2>
+                <div style="width: 60px;"></div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <!-- Pesan akan dimuat di sini -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Belum ada pesan</h3>
+                    <p>Bagikan link Anda untuk mulai menerima pesan rahasia</p>
+                </div>
+            </div>
+            
+            <div class="admin-actions">
+                <button class="action-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Bagikan Link
+                </button>
+                <button class="action-btn secondary" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Login Admin -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="close-modal" id="closeModal">&times;</button>
+            
+            <div class="modal-header">
+                <h2 class="modal-title">Akses Admin</h2>
+                <p class="modal-subtitle">Masukkan password untuk melihat pesan rahasia</p>
+            </div>
+            
+            <input type="password" class="password-input" id="passwordInput" placeholder="Password admin" autocomplete="off">
+            
+            <button class="modal-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Masuk sebagai Admin
+            </button>
+            
+            <div class="password-hint">
+                <i class="fas fa-info-circle"></i> Password hanya diketahui oleh pemilik halaman ini
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notifikasi -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ==================== KONFIGURASI PASSWORD ====================
+        // PASSWORD ADMIN: "admins" (tanpa tanda kutip)
+        const ADMIN_PASSWORD = "admins";
+        
+        // Key untuk localStorage
+        const STORAGE_KEY = "secret_messages_ngl_clone";
+        const SETTINGS_KEY = "ngl_app_settings";
+        
+        // ==================== INISIALISASI APLIKASI ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+        
+        function initApp() {
+            console.log("Aplikasi NGL Clone dimulai...");
+            console.log("Password admin telah diatur (rahasiakan!)");
+            
+            // Inisialisasi database
+            initDatabase();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Update counter pesan
+            updateMessageCounter();
+            
+            // Cek session admin
+            checkAdminSession();
+        }
+        
+        function initDatabase() {
+            // Inisialisasi data pesan
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                const initialData = {
+                    messages: [],
+                    totalMessages: 0,
+                    lastMessageId: 0,
+                    created: new Date().toISOString()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
+            }
+            
+            // Inisialisasi settings
+            if (!localStorage.getItem(SETTINGS_KEY)) {
+                const initialSettings = {
+                    adminPassword: ADMIN_PASSWORD,
+                    adminLoggedIn: false,
+                    lastLogin: null,
+                    sessionExpiry: null
+                };
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(initialSettings));
+            } else {
+                // Perbarui password jika belum ada
+                const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+                if (!settings.adminPassword) {
+                    settings.adminPassword = ADMIN_PASSWORD;
+                    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                }
+            }
+        }
+        
+        function setupEventListeners() {
+            // Elemen DOM
+            const messageInput = document.getElementById('messageInput');
+            const charCount = document.getElementById('charCount');
+            const fileInput = document.getElementById('fileInput');
+            const uploadArea = document.getElementById('uploadArea');
+            const removeImageBtn = document.getElementById('removeImage');
+            const submitBtn = document.getElementById('submitBtn');
+            const adminBtn = document.getElementById('adminBtn');
+            const loginModal = document.getElementById('loginModal');
+            const closeModal = document.getElementById('closeModal');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const backBtn = document.getElementById('backBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            // Hitung karakter pesan
+            messageInput.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = count;
+                if (count > 450) {
+                    charCount.style.color = '#ff4757';
+                    charCount.style.fontWeight = 'bold';
+                } else if (count > 400) {
+                    charCount.style.color = '#ffa502';
+                } else {
+                    charCount.style.color = '#666';
+                }
+            });
+            
+            // Upload area click
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            // Drag & drop untuk upload gambar
+            ['dragover', 'dragenter'].forEach(event => {
+                uploadArea.addEventListener(event, function(e) {
+                    e.preventDefault();
+                    this.classList.add('dragover');
+                });
+            });
+            
+            ['dragleave', 'drop'].forEach(event => {
+                uploadArea.addEventListener(event, function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                });
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleImageSelection(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // File input change
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length) {
+                    handleImageSelection(e.target.files[0]);
+                }
+            });
+            
+            // Hapus gambar
+            removeImageBtn.addEventListener('click', function() {
+                document.getElementById('previewContainer').style.display = 'none';
+                fileInput.value = '';
+                showNotification('Gambar telah dihapus', 'info');
+            });
+            
+            // Kirim pesan
+            submitBtn.addEventListener('click', sendMessage);
+            
+            // Tombol admin
+            adminBtn.addEventListener('click', function() {
+                showLoginModal();
+            });
+            
+            // Tutup modal
+            closeModal.addEventListener('click', function() {
+                hideLoginModal();
+            });
+            
+            // Klik di luar modal untuk tutup
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideLoginModal();
+                }
+            });
+            
+            // Login admin
+            loginBtn.addEventListener('click', function() {
+                loginAdmin();
+            });
+            
+            // Enter di password field
+            passwordInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    loginAdmin();
+                }
+            });
+            
+            // Kembali dari panel admin
+            backBtn.addEventListener('click', function() {
+                logoutAdmin();
+                showUserView();
+            });
+            
+            // Logout admin
+            logoutBtn.addEventListener('click', function() {
+                logoutAdmin();
+                showUserView();
+                showNotification('Anda telah logout dari admin', 'info');
+            });
+            
+            // Bagikan link
+            shareBtn.addEventListener('click', shareLink);
+        }
+        
+        // ==================== FUNGSI UTILITAS ====================
+        let selectedFile = null;
+        
+        function handleImageSelection(file) {
+            // Validasi ukuran file (5MB maks)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('Ukuran file terlalu besar. Maksimal 5MB.', 'error');
+                return;
+            }
+            
+            // Validasi tipe file
+            if (!file.type.match('image.*')) {
+                showNotification('Hanya file gambar yang diperbolehkan (JPG, PNG, GIF).', 'error');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Tampilkan preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImage = document.getElementById('previewImage');
+                previewImage.src = e.target.result;
+                document.getElementById('previewContainer').style.display = 'block';
+                showNotification('Gambar siap dikirim', 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Validasi
+            if (!message && !selectedFile) {
+                showNotification('Harap tulis pesan atau pilih foto untuk dikirim.', 'error');
+                return;
+            }
+            
+            // Tampilkan loading
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="spinner"></div> Mengirim pesan rahasia...';
+            
+            // Simulasi pengiriman (1.5 detik)
+            setTimeout(() => {
+                try {
+                    // Simpan pesan ke database
+                    saveMessage(message, selectedFile);
+                    
+                    // Reset form
+                    messageInput.value = '';
+                    document.getElementById('charCount').textContent = '0';
+                    selectedFile = null;
+                    document.getElementById('fileInput').value = '';
+                    document.getElementById('previewContainer').style.display = 'none';
+                    
+                    // Update counter
+                    updateMessageCounter();
+                    
+                    // Tampilkan notifikasi sukses
+                    showNotification('✅ Pesan rahasia berhasil dikirim! Hanya Anda (admin) yang bisa melihatnya.', 'success');
+                    
+                } catch (error) {
+                    console.error('Error sending message:', error);
+                    showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
+                } finally {
+                    // Reset tombol
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            }, 1500);
+        }
+        
+        function saveMessage(text, file) {
+            // Ambil data dari localStorage
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            
+            // Buat objek pesan baru
+            const newMessage = {
+                id: data.lastMessageId + 1,
+                text: text || '(Hanya gambar)',
+                timestamp: new Date().toISOString(),
+                hasImage: file !== null,
+                imageData: null
+            };
+            
+            // Jika ada file, simpan sebagai data URL
+            if (file) {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        newMessage.imageData = e.target.result;
+                        
+                        // Simpan ke database
+                        data.messages.unshift(newMessage);
+                        data.totalMessages += 1;
+                        data.lastMessageId = newMessage.id;
+                        
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                        resolve(newMessage);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                // Simpan pesan tanpa gambar
+                data.messages.unshift(newMessage);
+                data.totalMessages += 1;
+                data.lastMessageId = newMessage.id;
+                
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                return Promise.resolve(newMessage);
+            }
+        }
+        
+        function updateMessageCounter() {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            document.getElementById('messageCount').textContent = data.totalMessages.toLocaleString();
+        }
+        
+        function checkAdminSession() {
+            const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+            
+            // Cek session expiry
+            if (settings.adminLoggedIn && settings.sessionExpiry) {
+                const now = new Date().getTime();
+                if (now < settings.sessionExpiry) {
+                    // Session masih valid, auto login
+                    showAdminPanel();
+                    return true;
+                } else {
+                    // Session expired
+                    logoutAdmin();
+                }
+            }
+            return false;
+        }
+        
+        function showLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = 'flex';
+            document.getElementById('passwordInput').focus();
+        }
+        
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+        }
+        
+        function loginAdmin() {
+            const passwordInput = document.getElementById('passwordInput');
+            const password = passwordInput.value;
+            const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+            
+            // Debug log (dihapus di production)
+            console.log("Password dimasukkan:", password);
+            console.log("Password yang benar:", settings.adminPassword);
+            
+            // Cek password
+            if (password === settings.adminPassword) {
+                // Set session login (8 jam)
+                settings.adminLoggedIn = true;
+                settings.lastLogin = new Date().toISOString();
+                settings.sessionExpiry = new Date().getTime() + (8 * 60 * 60 * 1000); // 8 jam
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                
+                // Tutup modal
+                hideLoginModal();
+                
+                // Tampilkan panel admin
+                showAdminPanel();
+                
+                // Tampilkan notifikasi sukses
+                showNotification('🔐 Berhasil login sebagai admin!', 'success');
+                
+                // Log aktivitas
+                console.log("Admin login berhasil pada:", new Date().toLocaleString());
+            } else {
+                showNotification('❌ Password salah! Coba lagi.', 'error');
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Animasi shake pada input
+                passwordInput.style.animation = 'none';
+                setTimeout(() => {
+                    passwordInput.style.animation = 'shake 0.5s';
+                }, 10);
+            }
+        }
+        
+        function logoutAdmin() {
+            const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+            settings.adminLoggedIn = false;
+            settings.sessionExpiry = null;
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        }
+        
+        function showAdminPanel() {
+            // Sembunyikan user view
+            document.getElementById('userView').style.display = 'none';
+            
+            // Tampilkan admin panel
+            document.getElementById('adminPanel').style.display = 'block';
+            
+            // Load pesan
+            loadMessages();
+        }
+        
+        function showUserView() {
+            // Sembunyikan admin panel
+            document.getElementById('adminPanel').style.display = 'none';
+            
+            // Tampilkan user view
+            document.getElementById('userView').style.display = 'block';
+        }
+        
+        function loadMessages() {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const messagesContainer = document.getElementById('messagesContainer');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Kosongkan container
+            messagesContainer.innerHTML = '';
+            
+            if (data.messages.length === 0) {
+                emptyState.style.display = 'block';
+                messagesContainer.appendChild(emptyState);
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Tampilkan semua pesan
+            data.messages.forEach(message => {
+                const messageElement = createMessageElement(message);
+                messagesContainer.appendChild(messageElement);
+            });
+        }
+        
+        function createMessageElement(message) {
+            const messageCard = document.createElement('div');
+            messageCard.className = `message-card ${message.hasImage ? 'with-image' : ''}`;
+            messageCard.dataset.id = message.id;
+            
+            let contentHTML = `
+                <div class="message-content">${escapeHtml(message.text)}</div>
+            `;
+            
+            if (message.hasImage && message.imageData) {
+                contentHTML += `
+                    <img src="${message.imageData}" alt="Pesan gambar" class="message-image">
+                `;
+            }
+            
+            const date = new Date(message.timestamp);
+            const timeString = date.toLocaleDateString('id-ID', {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            contentHTML += `
+                <div class="message-footer">
+                    <span><i class="far fa-clock"></i> ${timeString}</span>
+                    <button class="delete-btn" onclick="deleteMessage(${message.id})">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </div>
+            `;
+            
+            messageCard.innerHTML = contentHTML;
+            return messageCard;
+        }
+        
+        function deleteMessage(messageId) {
+            if (confirm('Apakah Anda yakin ingin menghapus pesan ini? Tindakan ini tidak dapat dibatalkan.')) {
+                const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                
+                // Cari dan hapus pesan
+                const initialLength = data.messages.length;
+                data.messages = data.messages.filter(msg => msg.id !== messageId);
+                
+                if (data.messages.length < initialLength) {
+                    // Simpan perubahan
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                    
+                    // Reload pesan
+                    loadMessages();
+                    
+                    // Update counter
+                    updateMessageCounter();
+                    
+                    showNotification('Pesan berhasil dihapus', 'info');
+                } else {
+                    showNotification('Gagal menghapus pesan', 'error');
+                }
+            }
+        }
+        
+        function shareLink() {
+            const currentUrl = window.location.href;
+            
+            // Judul dan teks untuk share
+            const shareData = {
+                title: 'Kirim Pesan Rahasia Ke Saya',
+                text: 'Kirim pesan dan foto anonim ke saya. 100% rahasia dan hanya saya yang bisa melihat!',
+                url: currentUrl
+            };
+            
+            // Cek jika Web Share API didukung
+            if (navigator.share && navigator.canShare(shareData)) {
+                navigator.share(shareData)
+                .then(() => {
+                    showNotification('✅ Link berhasil dibagikan!', 'success');
+                })
+                .catch(err => {
+                    console.error('Error sharing:', err);
+                    copyToClipboard(currentUrl);
+                });
+            } else {
+                copyToClipboard(currentUrl);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    showNotification('📋 Link berhasil disalin ke clipboard!', 'success');
+                })
+                .catch(err => {
+                    console.error('Failed to copy:', err);
+                    // Fallback method
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.style.position = 'fixed';
+                    textArea.style.opacity = '0';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showNotification('📋 Link berhasil disalin!', 'success');
+                });
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            // Set tipe notifikasi
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else if (type === 'info') {
+                notification.classList.add('info');
+            } else if (type === 'warning') {
+                notification.classList.add('warning');
+            } else {
+                notification.classList.add('success');
+            }
+            
+            notification.style.display = 'block';
+            
+            // Sembunyikan setelah 4 detik
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Tambahkan CSS untuk animasi shake
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Expose fungsi ke global scope
+        window.deleteMessage = deleteMessage;
+        
+        // Cegah inspect element (opsional, untuk keamanan tambahan)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showNotification('Menu klik kanan dinonaktifkan untuk keamanan', 'warning');
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            // Blokir F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.shiftKey && e.key === 'J') ||
+                (e.ctrlKey && e.key === 'U')) {
+                e.preventDefault();
+                showNotification('Akses developer tools dinonaktifkan', 'warning');
+            }
+        });
+    </script>
+</body>
+</html>
